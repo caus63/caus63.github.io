@@ -15,16 +15,18 @@ async function iniciar(){
   const eu=()=>F.doc(db,"usuarios",user.uid);
   $("google").onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(()=>diz("O login não foi concluído. Tente de novo."));
 
-  A.onAuthStateChanged(auth,async u=>{
+  const falha=e=>diz(e.code==="permission-denied"?"O Firebase bloqueou o acesso. Publique as regras novas e recarregue.":"Erro: "+(e.code||e.message));
+  const aoEntrar=async u=>{
     if(entrou&&!u) return location.reload();
     user=u;
     if(!u){$("google").hidden=false;return diz("Um lugar só de vocês dois");}
     $("google").hidden=true;
     const s=await F.getDoc(eu());
-    if(s.exists()) return abrir(s.data().casal);
+    if(s.exists()) return await abrir(s.data().casal);
     $("psetup").hidden=false;diz("Oi, "+meuNome()+"!");
     $("ppar").textContent=conv?"Aceitar convite":"Criar nosso par";
-  });
+  };
+  A.onAuthStateChanged(auth,u=>aoEntrar(u).catch(falha));
 
   $("ppar").onclick=async()=>{
     const g=$("pgen").value;if(!g)return diz("Escolha o seu pinguim.");
