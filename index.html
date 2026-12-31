@@ -209,7 +209,14 @@ document.querySelector("nav").onclick=e=>{const t=e.target.dataset.t;if(!t)retur
 let msgs=[];
 const vistos=new Map();
 function aviso(t){const d=el("div",t,"toast");d.setAttribute("role","status");document.body.append(d);setTimeout(()=>d.remove(),3000)}
-function drawMsgs(){const c=$("msgs");const chegou=vistos.size&&msgs.find(m=>!vistos.has(m.id)&&m.n!==eu);if(chegou&&$("chat").hidden)aviso(chegou.n+" mandou uma mensagem 💌");c.replaceChildren(...msgs.map(m=>{const d=el("div",m.t,"m"+(m.n===eu?" eu":"")+(Date.now()-(vistos.get(m.id)??Date.now())<600?" nova":""));if(!vistos.has(m.id))vistos.set(m.id,Date.now());d.prepend(el("small",m.n+", "+new Date(m.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})));return d}));if(!msgs.length)c.append(el("p","Ainda não há mensagens. Mande a primeira."));c.scrollTop=c.scrollHeight}
+function drawMsgs(){const c=$("msgs");const chegou=vistos.size&&msgs.find(m=>!vistos.has(m.id)&&m.n!==eu);if(chegou&&$("chat").hidden)aviso(chegou.n+" mandou uma mensagem 💌");
+const noFim=c.scrollHeight-c.scrollTop-c.clientHeight<80,ids=new Set(msgs.map(m=>m.id)),tem=new Map();let novas=false;
+for(const e of [...c.children]){if(ids.has(e.dataset.id))tem.set(e.dataset.id,e);else e.remove()}
+msgs.forEach((m,i)=>{let d=tem.get(m.id);
+if(!d){d=el("div","","m");d.dataset.id=m.id;d.append(el("small",""),el("span",""));if(!vistos.has(m.id)){d.classList.add("nova");setTimeout(()=>d.classList.remove("nova"),600)}vistos.set(m.id,1);novas=true}
+d.classList.toggle("eu",m.n===eu);d.firstChild.textContent=m.n+", "+new Date(m.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});d.lastChild.textContent=m.t;
+if(c.children[i]!==d)c.insertBefore(d,c.children[i]||null)});
+if(!msgs.length)c.append(el("p","Ainda não há mensagens. Mande a primeira."));if(novas||noFim)c.scrollTop=c.scrollHeight}
 const enviar=t=>{const id=novoId();save("msgs/"+id,{n:eu,t,at:Date.now()})};
 $("fm").onsubmit=e=>{e.preventDefault();const t=$("txt").value.trim();if(t&&db){enviar(t);$("txt").value=""}};
 document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>enviar(b.dataset.q));
