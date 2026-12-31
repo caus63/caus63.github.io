@@ -13,7 +13,7 @@ async function iniciar(){
   let user, entrou=false;
   const meuNome=()=>(user.displayName||"Amor").split(" ")[0];
   const eu=()=>F.doc(db,"usuarios",user.uid);
-  $("google").onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(()=>diz("O login não foi concluído. Tente de novo."));
+  $("google").onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(()=>diz("Login não concluído. Abra o link no Chrome, não dentro do WhatsApp."));
 
   const falha=e=>diz(e.code==="permission-denied"?"O Firebase bloqueou o acesso. Publique as regras novas e recarregue.":"Erro: "+(e.code||e.message));
   const aoEntrar=async u=>{
@@ -22,7 +22,12 @@ async function iniciar(){
     if(!u){$("google").hidden=false;return diz("Um lugar só de vocês dois");}
     $("google").hidden=true;
     const s=await F.getDoc(eu());
-    if(s.exists()) return await abrir(s.data().casal);
+    if(s.exists()){
+      const atual=s.data().casal;
+      if(!conv||conv===atual) return await abrir(atual);
+      const c=(await F.getDoc(F.doc(db,"casais",atual))).data();
+      if(c.membros.length>1){await abrir(atual);return alert("Você já tem um par. Para aceitar outro convite, toque antes em Sair deste par (aba Planos).");}
+    }
     $("psetup").hidden=false;diz("Oi, "+meuNome()+"!");
     $("ppar").textContent=conv?"Aceitar convite":"Criar nosso par";
   };
@@ -31,11 +36,19 @@ async function iniciar(){
   $("ppar").onclick=async()=>{
     const g=$("pgen").value;if(!g)return diz("Escolha o seu pinguim.");
     const ref=conv?F.doc(db,"casais",conv):F.doc(F.collection(db,"casais"));
+    diz("Conectando…");
     try{
-      if(conv) await F.updateDoc(ref,{membros:F.arrayUnion(user.uid),["nomes."+user.uid]:meuNome(),["generos."+user.uid]:g});
-      else await F.setDoc(ref,{membros:[user.uid],nomes:{[user.uid]:meuNome()},generos:{[user.uid]:g}});
-      await F.setDoc(eu(),{casal:ref.id});abrir(ref.id);
-    }catch{diz("Convite inválido, já usado, ou sem permissão.");}
+      if(conv){
+        const c=await F.getDoc(ref);
+        if(!c.exists()) return diz("Este convite não existe mais. Peça um link novo.");
+        const m=c.data().membros;
+        if(!m.includes(user.uid)){
+          if(m.length>1) return diz("Este convite já foi usado por outra pessoa.");
+          await F.updateDoc(ref,{membros:F.arrayUnion(user.uid),["nomes."+user.uid]:meuNome(),["generos."+user.uid]:g});
+        }
+      } else await F.setDoc(ref,{membros:[user.uid],nomes:{[user.uid]:meuNome()},generos:{[user.uid]:g}});
+      await F.setDoc(eu(),{casal:ref.id});await abrir(ref.id);
+    }catch(e){falha(e);}
   };
 
   async function abrir(id){
