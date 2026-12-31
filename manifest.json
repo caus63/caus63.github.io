@@ -26,5 +26,12 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "id": "/",
+ "description": "App para casais: conversa, jogos, memórias, planos a dois e um casal de pinguins.",
+ "orientation": "portrait",
+ "categories": [
+  "social",
+  "lifestyle"
  ]
 }
