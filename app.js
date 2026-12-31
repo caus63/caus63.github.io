@@ -54,13 +54,14 @@ async function iniciar(){
   async function abrir(id){
     const casalRef=F.doc(db,"casais",id);
     const par=c=>{const [a,b]=c.membros,na=c.nomes[a];let nb=b&&c.nomes[b];if(nb===na)nb+=" 2";
-      return {code:id,a:{id:a,n:na},b:b?{id:b,n:nb}:null};};
+      return {code:id,plus:c.plus===true,a:{id:a,n:na},b:b?{id:b,n:nb}:null};};
     const c=(await F.getDoc(casalRef)).data();
     const p=par(c), meu=p.a.id===user.uid?p.a:p.b;
     await F.setDoc(F.doc(db,"casais",id,"perfil",chave(meu.n)),{n:meu.n,genero:c.generos[user.uid]},{merge:true});
 
     const foto=s=>({exists:s.exists(),data:()=>s.data(),metadata:s.metadata});
-    const lista=s=>({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()})),metadata:s.metadata});
+    const lista=s=>({docs:s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});if(x.srv)x.at=x.srv.toMillis();return {id:d.id,data:()=>x};})
+      .sort((a,b)=>a.data().srv||b.data().srv?b.data().at-a.data().at:0),metadata:s.metadata});
     const consulta=(ref,regras=[])=>({
       orderBy:(k,d)=>consulta(ref,[...regras,F.orderBy(k,d)]),
       limit:n=>consulta(ref,[...regras,F.limit(n)]),
@@ -74,7 +75,7 @@ async function iniciar(){
           set:async()=>{}, delete:async()=>{await F.deleteDoc(eu());location.href=location.pathname;}
         };
         const ref=F.doc(db,"casais",id,...caminho.split("/"));
-        return {set:d=>F.setDoc(ref,d),delete:()=>F.deleteDoc(ref),
+        return {set:d=>F.setDoc(ref,caminho.startsWith("msgs/")?{...d,srv:F.serverTimestamp()}:d),delete:()=>F.deleteDoc(ref),
           onSnapshot:(f,e)=>F.onSnapshot(ref,s=>f(foto(s)),e)};
       }
     };
