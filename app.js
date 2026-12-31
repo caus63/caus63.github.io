@@ -60,10 +60,9 @@ async function iniciar(){
     await F.setDoc(F.doc(db,"casais",id,"perfil",chave(meu.n)),{n:meu.n,genero:c.generos[user.uid]},{merge:true});
 
     const foto=s=>({exists:s.exists(),data:()=>s.data(),metadata:s.metadata});
-    const lista=s=>({docs:s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});if(x.srv)x.at=x.srv.toMillis();return {id:d.id,data:()=>x};})
-      .sort((a,b)=>a.data().srv||b.data().srv?b.data().at-a.data().at:0),metadata:s.metadata});
+    const lista=s=>({docs:s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});if(x.srv)x.at=x.srv.toMillis();return {id:d.id,data:()=>x};}),metadata:s.metadata});
     const consulta=(ref,regras=[])=>({
-      orderBy:(k,d)=>consulta(ref,[...regras,F.orderBy(k,d)]),
+      orderBy:(k,d)=>consulta(ref,[...regras,F.orderBy(k==="at"&&ref.id==="msgs"?"srv":k,d)]),
       limit:n=>consulta(ref,[...regras,F.limit(n)]),
       onSnapshot:(f,e)=>F.onSnapshot(F.query(ref,...regras),s=>f(lista(s)),e)
     });
