@@ -141,6 +141,10 @@ button{box-shadow:0 2px 8px -4px #0006;font-weight:700}button:active{transform:s
 #titulo{padding:0 .2rem .6rem;border-bottom:1px solid var(--line);margin-bottom:.4rem}
 .m{padding:.45rem .75rem;border-radius:1.1rem 1.1rem 1.1rem .25rem}.m.eu{border-radius:1.1rem 1.1rem .25rem 1.1rem}.m small{text-align:right;font-size:.66rem;opacity:.75;margin-top:.1rem}
 .dia{align-self:center;font-size:.72rem;background:var(--bg);color:var(--soft);padding:.15rem .7rem;border-radius:1rem;margin:.4rem 0}
+</style><style>
+#ct{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.8rem;min-height:6rem;width:100%}#fc{display:grid;gap:.6rem}
+dialog.retro{margin:0;width:100%;max-width:100%;height:100%;border-radius:0;display:none;color:#fff;text-align:center;justify-content:center;align-items:center;padding:1.5rem;background:linear-gradient(150deg,#3b1670,#d9438a)}
+dialog.retro[open]{display:flex;animation:none}.retro div{animation:sobeCard .6s}.retro b{display:block;font:600 4.5rem/1.1 Fredoka,sans-serif;margin:.5rem 0}.retro p{font-size:1.2rem}.retro button{margin:.4rem}
 </style></head>
 <body><div id="porta"><img src="icone-512.png" alt="" style="width:min(15rem,65vw);border-radius:22%;margin:auto;display:block"><h1>Nosso Cantinho</h1><p id="pstatus">Carregando…</p><button id="google" class="go" hidden>Entrar com Google</button><div id="psetup" hidden><select id="pgen" aria-label="Gênero" style="font:inherit;padding:.8rem;border-radius:2rem"><option value="">Escolha o seu pinguim</option><option value="f">Feminino 🎀</option><option value="m">Masculino 🧢</option></select><button id="ppar" class="go"></button></div></div>
 <div id="splash" role="img" aria-label="Nosso Cantinho"><img src="icone-512.png" alt="" style="width:min(15rem,65vw);border-radius:22%;margin:auto;display:block"><h1>Nosso Cantinho</h1></div>
@@ -410,7 +414,7 @@ for(const[tipo,titulo] of [["r","Roupa do seu pinguim"],["c","Cenário do casal"
 for(const[id,nome,ic] of ITENS[tipo]){const b=el("button",""),i=el("b",ic),t=el("span",nome);b.append(i,t);g.append(b);botoes.push({b,t,tipo,id,nome});
 b.onclick=()=>{if(!eu)return;if(id&&!plus()){previa={tipo,id};clearTimeout(fim);fim=setTimeout(()=>{previa=null;vestir()},5000);aviso("Prévia de 5 segundos. Para usar, ative o Cantinho+.");vestir();scrollTo({top:0,behavior:"smooth"});return}
 previa=null;if(tipo==="r"){roupas[eu]=id;save("roupa/"+key(eu),{n:eu,r:id})}else{cen=id;save("state/cenario",{c:id})}vestir()}}}
-box.append(el("p","Em breve: álbum de fotos e jogos exclusivos."));
+box.append(el("p","Inclui também cartas para o futuro e a retrospectiva do casal."));
 function vestir(){if(!par)return;[par.a,par.b].forEach((x,i)=>{let r=plus()&&x?roupas[x.n]||"":"";if(previa?.tipo==="r"&&i===meu())r=previa.id;pets[i].firstElementChild.dataset.r=r});
 document.querySelector("header").dataset.cen=previa?.tipo==="c"?previa.id:plus()?cen:"";
 for(const{b,t,tipo,id,nome} of botoes){t.textContent=nome+(id&&!plus()?" 🔒":"");b.classList.toggle("sel",id===(tipo==="r"?roupas[eu]||"":cen)&&(plus()||!id))}
@@ -424,6 +428,29 @@ new MutationObserver(modo).observe($("app"),{subtree:true,attributes:true,attrib
 document.querySelector("nav").addEventListener("click",()=>{modo();if(!$("chat").hidden){scrollTo(0,0);$("msgs").scrollTop=1e6}});
 $("assinar").onclick=()=>{if(!db||!par)return;if(!par.testado&&!par.pago){save("state/teste",{});aviso("7 dias de Cantinho+ liberados para vocês!")}else aviso("O pagamento ainda não está disponível. Nada foi cobrado.")};
 const m=document.querySelector("dialog"),p=el("button","🔒 Privacidade");p.onclick=()=>location.href="privacidade.html";m.insertBefore(p,m.lastChild)})();
+</script>
+<script>
+(()=>{const pode=()=>{if(par?.plus)return true;aviso("Disponível no Cantinho+.");$("chamada").click();return false};
+const hj=()=>new Date().toLocaleDateString("en-CA"),br=d=>d.split("-").reverse().join("/");
+const bx=el("div","","box");bx.innerHTML='<h2>Cartas para o futuro 💌</h2><p>Escrevam hoje e abram só no dia escolhido.</p><form id="fc"><textarea id="ct" maxlength="1000" required placeholder="Meu amor, quando você ler isto…" aria-label="Carta"></textarea><input id="cd" type="date" required aria-label="Abrir em"><button class="go">Lacrar carta</button></form><ul id="cartasf"></ul>';
+const rb=el("button","✨ Retrospectiva do casal","go");rb.style.cssText="width:100%;margin-bottom:1rem";
+$("inicio").append(rb,bx);
+$("fc").onsubmit=e=>{e.preventDefault();if(!db||!eu||!pode())return;const t=$("ct").value.trim(),d=$("cd").value;if(d<=hj())return aviso("Escolha uma data no futuro.");save("cartas/"+novoId(),{de:eu,t,d});$("fc").reset();aviso("Carta lacrada 💌")};
+let lista=[];
+function cartas(){$("cartasf").replaceChildren(...lista.sort((a,b)=>a.d.localeCompare(b.d)).map(c=>{const li=el("li",""),ok=c.d<=hj(),tx=el("span",(ok?"💌 ":"🔒 ")+"De "+c.de+", "+(ok?"toque para ler":"abre em "+br(c.d)));li.append(tx);if(ok)li.onclick=()=>{tx.textContent=tx.textContent===c.t?"💌 De "+c.de+", toque para ler":c.t};return li}))}
+const ev=setInterval(()=>{if(!db||!meuId)return;clearInterval(ev);db.collection("cartas").onSnapshot(q=>{lista=q.docs.map(d=>d.data());cartas()},erro)},500);
+const ler=c=>new Promise(r=>{let u;u=db.collection(c).limit(2000).onSnapshot(q=>{r(q.docs.map(d=>d.data()));setTimeout(()=>u&&u())},()=>r([]))});
+const um=c=>new Promise(r=>{let u;u=db.doc("state/"+c).onSnapshot(q=>{r(q.exists?q.data():{});setTimeout(()=>u&&u())},()=>r({}))});
+const dl=el("dialog","","retro");document.body.append(dl);
+rb.onclick=async()=>{if(!db||!eu||!pode())return;
+const[ms,mem,pl,casal,pet,car,vel]=await Promise.all([ler("msgs"),ler("memorias"),ler("planos"),um("casal"),um("pets"),um("carinho"),um("velha")]);
+const telas=[["A história de vocês","💞","Toque para continuar"]];
+if(casal.desde)telas.push(["Juntos há",Math.max(0,Math.floor((Date.now()-new Date(casal.desde+"T00:00"))/864e5)),"dias"]);
+telas.push(["Vocês trocaram",ms.length,"mensagens"],["Disseram “te amo”",ms.filter(m=>/te amo/i.test(m.t)).length,"vezes na conversa"],["Carinhos enviados",car.total||0,"toques nos pinguins"],["Os pinguins comeram",pet.total||0,"peixinhos 🐟"],["Memórias guardadas",mem.length,"no mural"],["Planos realizados",pl.filter(p=>p.done).length,"juntos"]);
+if(vel.x&&vel.o)telas.push(["Na velha",(vel.px||0)+" × "+(vel.po||0),vel.x+" e "+vel.o]);
+telas.push(["E a história continua","❤️",""]);let i=0;
+const mostra=()=>{const[a,n,c]=telas[i],d=el("div","");d.append(el("p",a),el("b",String(n)),el("p",c));if(i===telas.length-1){const sh=el("button","Compartilhar"),f=el("button","Fechar");sh.onclick=e=>{e.stopPropagation();const text="Nosso Cantinho: "+ms.length+" mensagens e "+mem.length+" memórias juntos 💕";navigator.share?navigator.share({text}).catch(()=>{}):navigator.clipboard.writeText(text)};f.onclick=e=>{e.stopPropagation();dl.close()};d.append(sh,f)}dl.replaceChildren(d)};
+dl.onclick=()=>{if(i<telas.length-1){i++;mostra()}};mostra();dl.showModal()}})();
 </script>
 <script type="module" src="app.js"></script>
 </body>
