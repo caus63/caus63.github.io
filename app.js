@@ -55,7 +55,8 @@ async function iniciar(){
     const casalRef=F.doc(db,"casais",id);
     const par=c=>{const [a,b]=c.membros,na=c.nomes[a];let nb=b&&c.nomes[b];if(nb===na)nb+=" 2";
       const resta=c.teste?Math.ceil(7-(Date.now()-c.teste.toMillis())/864e5):0;return {code:id,plus:c.plus===true||resta>0,pago:c.plus===true,testado:!!c.teste,resta,a:{id:a,n:na},b:b?{id:b,n:nb}:null};};
-    const c=(await F.getDoc(casalRef)).data();
+    let c;try{c=(await F.getDoc(casalRef)).data();}catch(e){if(e.code!=="permission-denied")throw e;}
+    if(!c){await F.deleteDoc(eu());return location.reload();}
     const p=par(c), meu=p.a.id===user.uid?p.a:p.b;
     await F.setDoc(F.doc(db,"casais",id,"perfil",chave(meu.n)),{n:meu.n,genero:c.generos[user.uid]},{merge:true});
 
@@ -71,7 +72,7 @@ async function iniciar(){
       doc:caminho=>{
         if(caminho==="state/teste") return {set:()=>F.updateDoc(casalRef,{teste:F.serverTimestamp()})};
         if(caminho==="state/par") return {
-          onSnapshot:(f,e)=>F.onSnapshot(casalRef,s=>f({exists:true,data:()=>par(s.data({serverTimestamps:"estimate"})),metadata:s.metadata}),e),
+          onSnapshot:(f,e)=>F.onSnapshot(casalRef,s=>!s.exists()?location.reload():f({exists:true,data:()=>par(s.data({serverTimestamps:"estimate"})),metadata:s.metadata}),e),
           set:async()=>{}, delete:async()=>{await F.deleteDoc(eu());location.href=location.pathname;}
         };
         const ref=F.doc(db,"casais",id,...caminho.split("/"));
@@ -83,5 +84,15 @@ async function iniciar(){
     window.pronto({db:banco,user:{id:async()=>user.uid}});
     const menu=document.querySelector("dialog"), sair=document.createElement("button");
     sair.textContent="🚪 Sair da conta";sair.onclick=()=>A.signOut(auth);menu?.insertBefore(sair,menu.lastChild);
+    const apagar=document.createElement("button");apagar.textContent="🗑️ Excluir minha conta";menu?.insertBefore(apagar,menu.lastChild);
+    apagar.onclick=async()=>{
+      if(prompt("Isso apaga sua conta e TODO o cantinho dos dois (conversa, memórias e jogos). Não dá para desfazer. Digite EXCLUIR para confirmar.")!=="EXCLUIR")return;
+      try{
+        await A.reauthenticateWithPopup(user,new A.GoogleAuthProvider());
+        for(const n of ["msgs","mensagens","state","resp","planos","jk","perfil","humor","isso","memorias","presenca","roupa","cartas"]){
+          const q=await F.getDocs(F.collection(db,"casais",id,n));await Promise.all(q.docs.map(d=>F.deleteDoc(d.ref)));}
+        entrou=false;await F.deleteDoc(casalRef);await F.deleteDoc(eu());await A.deleteUser(user);location.href=location.pathname;
+      }catch(e){alert("Não foi possível excluir: "+(e.code||e.message));}
+    };
   }
 }
