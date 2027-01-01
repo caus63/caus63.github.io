@@ -54,23 +54,24 @@ async function iniciar(){
   async function abrir(id){
     const casalRef=F.doc(db,"casais",id);
     const par=c=>{const [a,b]=c.membros,na=c.nomes[a];let nb=b&&c.nomes[b];if(nb===na)nb+=" 2";
-      return {code:id,plus:c.plus===true,a:{id:a,n:na},b:b?{id:b,n:nb}:null};};
+      const resta=c.teste?Math.ceil(7-(Date.now()-c.teste.toMillis())/864e5):0;return {code:id,plus:c.plus===true||resta>0,pago:c.plus===true,testado:!!c.teste,resta,a:{id:a,n:na},b:b?{id:b,n:nb}:null};};
     const c=(await F.getDoc(casalRef)).data();
     const p=par(c), meu=p.a.id===user.uid?p.a:p.b;
     await F.setDoc(F.doc(db,"casais",id,"perfil",chave(meu.n)),{n:meu.n,genero:c.generos[user.uid]},{merge:true});
 
     const foto=s=>({exists:s.exists(),data:()=>s.data(),metadata:s.metadata});
-    const lista=s=>({docs:s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});if(x.srv)x.at=x.srv.toMillis();return {id:d.id,data:()=>x};}),metadata:s.metadata});
+    const lista=s=>({docs:s.docs.map(d=>{const x=d.data({serverTimestamps:"estimate"});if(x.srv){x.at=x.srv.toMillis();x.pend=d.metadata.hasPendingWrites;}return {id:d.id,data:()=>x};}),metadata:s.metadata});
     const consulta=(ref,regras=[])=>({
       orderBy:(k,d)=>consulta(ref,[...regras,F.orderBy(k==="at"&&ref.id==="msgs"?"srv":k,d)]),
       limit:n=>consulta(ref,[...regras,F.limit(n)]),
-      onSnapshot:(f,e)=>F.onSnapshot(F.query(ref,...regras),s=>f(lista(s)),e)
+      onSnapshot:(f,e)=>F.onSnapshot(F.query(ref,...regras),{includeMetadataChanges:ref.id==="msgs"},s=>f(lista(s)),e)
     });
     const banco={
       collection:n=>consulta(F.collection(db,"casais",id,n)),
       doc:caminho=>{
+        if(caminho==="state/teste") return {set:()=>F.updateDoc(casalRef,{teste:F.serverTimestamp()})};
         if(caminho==="state/par") return {
-          onSnapshot:(f,e)=>F.onSnapshot(casalRef,s=>f({exists:true,data:()=>par(s.data()),metadata:s.metadata}),e),
+          onSnapshot:(f,e)=>F.onSnapshot(casalRef,s=>f({exists:true,data:()=>par(s.data({serverTimestamps:"estimate"})),metadata:s.metadata}),e),
           set:async()=>{}, delete:async()=>{await F.deleteDoc(eu());location.href=location.pathname;}
         };
         const ref=F.doc(db,"casais",id,...caminho.split("/"));

@@ -132,7 +132,16 @@ header[data-cen=praia]{background:linear-gradient(#7fd0ff,#cdefff 55%,#ffd88a);c
 header[data-cen=noite]{background:radial-gradient(circle at 84% 14%,#fff6c9 20px,#fff6c933 34px,transparent 36px),linear-gradient(#060a22,#33286e);color:#fff}header[data-cen=noite] .duo::before{background:linear-gradient(#6a62b8,#2d2763)}
 header[data-cen=jardim]{background:linear-gradient(#bfe8ff,#e4f8d8);color:#21402a}header[data-cen=jardim]::before{background:radial-gradient(circle,#ff7fab 4px,#fff 5px 7px,transparent 8px) 0 0/76px 68px;animation:none;-webkit-mask:linear-gradient(transparent 55%,#000);mask:linear-gradient(transparent 55%,#000)}header[data-cen=jardim] .duo::before{background:linear-gradient(#9fdc7c,#6fbd5a)}
 header:is([data-cen=praia],[data-cen=noite],[data-cen=jardim]) :is(h1,p){color:inherit}
-</style><style>*{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none}header,nav,button{-webkit-user-select:none;user-select:none}</style></head>
+</style><style>*{-webkit-tap-highlight-color:transparent}:focus:not(:focus-visible){outline:none}header,nav,button{-webkit-user-select:none;user-select:none}</style><style>
+button{box-shadow:0 2px 8px -4px #0006;font-weight:700}button:active{transform:scale(.96)}.go{box-shadow:0 8px 18px -10px var(--a)}
+.box,#chat{border-width:1px;border-radius:1.4rem}h2{font-size:1.1rem}
+.compacto header{padding:.5rem 1rem;border-radius:1.4rem}.compacto .duo{margin-top:0;padding:0}.compacto .duo button:not(.fora){width:4.5rem}.compacto :is(#carinho,#dias){display:none}
+.conversa #convite{display:none}.conversa header{display:none}.conversa body,body.conversa{padding-top:.4rem}.conversa #chat{padding:.7rem}
+.conversa #msgs{height:calc(100dvh - 18.5rem);min-height:10rem;gap:.25rem}
+#titulo{padding:0 .2rem .6rem;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.m{padding:.45rem .75rem;border-radius:1.1rem 1.1rem 1.1rem .25rem}.m.eu{border-radius:1.1rem 1.1rem .25rem 1.1rem}.m small{text-align:right;font-size:.66rem;opacity:.75;margin-top:.1rem}
+.dia{align-self:center;font-size:.72rem;background:var(--bg);color:var(--soft);padding:.15rem .7rem;border-radius:1rem;margin:.4rem 0}
+</style></head>
 <body><div id="porta"><img src="icone-512.png" alt="" style="width:min(15rem,65vw);border-radius:22%;margin:auto;display:block"><h1>Nosso Cantinho</h1><p id="pstatus">Carregando…</p><button id="google" class="go" hidden>Entrar com Google</button><div id="psetup" hidden><select id="pgen" aria-label="Gênero" style="font:inherit;padding:.8rem;border-radius:2rem"><option value="">Escolha o seu pinguim</option><option value="f">Feminino 🎀</option><option value="m">Masculino 🧢</option></select><button id="ppar" class="go"></button></div></div>
 <div id="splash" role="img" aria-label="Nosso Cantinho"><img src="icone-512.png" alt="" style="width:min(15rem,65vw);border-radius:22%;margin:auto;display:block"><h1>Nosso Cantinho</h1></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="gc" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#aaa4dc" stop-opacity="1"/><stop offset="0.55" stop-color="#7a73ad" stop-opacity="1"/><stop offset="1" stop-color="#514a80" stop-opacity="1"/></radialGradient><radialGradient id="gb" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.7" stop-color="#fff8f3" stop-opacity="1"/><stop offset="1" stop-color="#f1dce4" stop-opacity="1"/></radialGradient><radialGradient id="gk" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#ffd08a" stop-opacity="1"/><stop offset="1" stop-color="#f58a42" stop-opacity="1"/></radialGradient><radialGradient id="gr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff86ae" stop-opacity="0.85"/><stop offset="1" stop-color="#ff86ae" stop-opacity="0"/></radialGradient></defs><symbol id="pin" viewBox="0 0 64 72"><g fill="#ffb877"><ellipse cx="23" cy="67" rx="8" ry="4"/><ellipse cx="41" cy="67" rx="8" ry="4"/></g><path class="asae" d="M11 38Q-2 46 3 55q8 1 11-8z" fill="url(#gc)"/><path class="asad" d="M53 38q13 8 8 17-8 1-11-8z" fill="url(#gc)"/><path d="M32 8C14 8 5 24 5 43s12 25 27 25 27-6 27-25S50 8 32 8zM31 9q-3-8 7-7-5 2-1 7z" fill="url(#gc)"/><path d="M32 22C27 14 11 17 11 33v9c0 14 9 23 21 23s21-9 21-23v-9c0-16-16-19-21-11z" fill="url(#gb)"/><ellipse cx="20" cy="17" rx="8" ry="4.5" fill="#fff" opacity=".28" transform="rotate(-32 20 17)"/><g class="olhos"><g fill="#3a2f4a"><circle cx="22" cy="33" r="4.8"/><circle cx="42" cy="33" r="4.8"/></g><g fill="#fff"><circle cx="23.7" cy="31.2" r="1.8"/><circle cx="43.7" cy="31.2" r="1.8"/><circle cx="20.5" cy="35" r=".9"/><circle cx="40.5" cy="35" r=".9"/></g></g><g fill="url(#gr)"><ellipse cx="16" cy="41" rx="7" ry="4.5"/><ellipse cx="48" cy="41" rx="7" ry="4.5"/></g><path class="bico" d="M28 38q4-3 8 0-2 4-4 4t-4-4z" fill="url(#gk)"/><g class="f-so"><path d="M26 38q6 14 12 0z" fill="#8a3155"/><path d="M29 43q3-3 6 0-3 4-6 0" fill="#ff8fb0"/><path d="M26 38q6-6 12 0-6 3-12 0z" fill="url(#gk)"/></g><path class="f-fe" d="M18 35q4-7 9 0M37 35q4-7 9 0" fill="none" stroke="#3a2f4a" stroke-width="2.6" stroke-linecap="round"/><path class="f-do" d="M18 32q4 5 9 0M37 32q4 5 9 0" fill="none" stroke="#3a2f4a" stroke-width="2.6" stroke-linecap="round"/><path class="f-am" d="M22 38l-5-5c-3-4 2-9 5-4 3-5 8 0 5 4zM42 38l-5-5c-3-4 2-9 5-4 3-5 8 0 5 4z" fill="#f0508a"/><path d="M10 50q22 10 44 0 3 2 1 7-23 11-46 0-2-5 1-7zM40 57l8-2 2 10q-4 4-8 1z" fill="currentColor"/></symbol></svg>
@@ -212,9 +221,11 @@ function aviso(t){const d=el("div",t,"toast");d.setAttribute("role","status");do
 function drawMsgs(){const c=$("msgs");const chegou=vistos.size&&msgs.find(m=>!vistos.has(m.id)&&m.n!==eu);if(chegou&&$("chat").hidden)aviso(chegou.n+" mandou uma mensagem 💌");
 const noFim=c.scrollHeight-c.scrollTop-c.clientHeight<80,ids=new Set(msgs.map(m=>m.id)),tem=new Map();let novas=false;
 for(const e of [...c.children]){if(ids.has(e.dataset.id))tem.set(e.dataset.id,e);else e.remove()}
-msgs.forEach((m,i)=>{let d=tem.get(m.id);
-if(!d){d=el("div","","m");d.dataset.id=m.id;d.append(el("small",""),el("span",""));if(!vistos.has(m.id)){d.classList.add("nova");setTimeout(()=>d.classList.remove("nova"),600)}vistos.set(m.id,1);novas=true}
-d.classList.toggle("eu",m.n===eu);d.firstChild.textContent=m.n+", "+new Date(m.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});d.lastChild.textContent=m.t;
+const itens=[];let ult="";for(const m of msgs){const q=new Date(m.at),h=new Date(),o=new Date(h-864e5),dia=q.toDateString()===h.toDateString()?"Hoje":q.toDateString()===o.toDateString()?"Ontem":q.toLocaleDateString("pt-BR");if(dia!==ult){ult=dia;itens.push({id:"dia"+dia,dia})}itens.push(m)}
+for(const e of [...c.children])if(e.dataset.id?.startsWith("dia")&&!itens.some(x=>x.id===e.dataset.id))e.remove();else if(e.dataset.id?.startsWith("dia"))tem.set(e.dataset.id,e);
+itens.forEach((m,i)=>{let d=tem.get(m.id);if(m.dia){if(!d){d=el("div",m.dia,"dia");d.dataset.id=m.id}if(c.children[i]!==d)c.insertBefore(d,c.children[i]||null);return}
+if(!d){d=el("div","","m");d.dataset.id=m.id;d.append(el("span",""),el("small",""));if(!vistos.has(m.id)){d.classList.add("nova");setTimeout(()=>d.classList.remove("nova"),600)}vistos.set(m.id,1);novas=true}
+d.classList.toggle("eu",m.n===eu);d.firstChild.textContent=m.t;d.lastChild.textContent=new Date(m.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+(m.n===eu?(m.pend?" 🕓":" ✓"):"");
 if(c.children[i]!==d)c.insertBefore(d,c.children[i]||null)});
 if(!msgs.length)c.append(el("p","Ainda não há mensagens. Mande a primeira."));if(novas||noFim)c.scrollTop=c.scrollHeight}
 const enviar=t=>{const id=novoId();save("msgs/"+id,{n:eu,t,at:Date.now()})};
@@ -403,8 +414,16 @@ box.append(el("p","Em breve: álbum de fotos e jogos exclusivos."));
 function vestir(){if(!par)return;[par.a,par.b].forEach((x,i)=>{let r=plus()&&x?roupas[x.n]||"":"";if(previa?.tipo==="r"&&i===meu())r=previa.id;pets[i].firstElementChild.dataset.r=r});
 document.querySelector("header").dataset.cen=previa?.tipo==="c"?previa.id:plus()?cen:"";
 for(const{b,t,tipo,id,nome} of botoes){t.textContent=nome+(id&&!plus()?" 🔒":"");b.classList.toggle("sel",id===(tipo==="r"?roupas[eu]||"":cen)&&(plus()||!id))}
-$("assinar").textContent=plus()?"Cantinho+ ativo ✨":"Quero o Cantinho+"}
+$("assinar").textContent=par.pago?"Cantinho+ ativo ✨":par.resta>0?"Teste grátis: "+par.resta+" dia(s) restantes":par.testado?"Teste grátis encerrado":"Testar 7 dias grátis"}
 setInterval(()=>{if(!db||!eu)return;if(!ouvindo){ouvindo=true;db.collection("roupa").onSnapshot(s=>{for(const d of s.docs){const x=d.data();roupas[x.n]=x.r}vestir()},erro);db.doc("state/cenario").onSnapshot(s=>{if(s.exists)cen=s.data().c;vestir()},erro)}vestir()},700)})();
+</script>
+<script>
+(()=>{const t=el("h2","Conversa");t.id="titulo";$("chat").prepend(t);
+const modo=()=>{document.body.classList.toggle("conversa",!$("chat").hidden&&!$("app").hidden);document.body.classList.toggle("compacto",$("inicio").hidden&&!$("app").hidden);if(par){const o=[par.a,par.b].find(x=>x&&x.id!==meuId);t.textContent=o?o.n+" 💕":"Conversa"}};
+new MutationObserver(modo).observe($("app"),{subtree:true,attributes:true,attributeFilter:["hidden"]});
+document.querySelector("nav").addEventListener("click",()=>{modo();if(!$("chat").hidden){scrollTo(0,0);$("msgs").scrollTop=1e6}});
+$("assinar").onclick=()=>{if(!db||!par)return;if(!par.testado&&!par.pago){save("state/teste",{});aviso("7 dias de Cantinho+ liberados para vocês!")}else aviso("O pagamento ainda não está disponível. Nada foi cobrado.")};
+const m=document.querySelector("dialog"),p=el("button","🔒 Privacidade");p.onclick=()=>location.href="privacidade.html";m.insertBefore(p,m.lastChild)})();
 </script>
 <script type="module" src="app.js"></script>
 </body>
