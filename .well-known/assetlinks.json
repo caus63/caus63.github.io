@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.caus63.cantinho",
+        "sha256_cert_fingerprints": ["B3:E9:A3:76:52:42:B3:33:D0:EB:47:07:1B:65:69:2E:8B:BD:17:2A:48:20:5E:09:02:B0:9D:6F:06:BC:4C:F3"]
+      }
+    }]
