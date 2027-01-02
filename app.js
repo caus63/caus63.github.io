@@ -89,7 +89,7 @@ async function iniciar(){
       if(prompt("Isso apaga sua conta e TODO o cantinho dos dois (conversa, memórias e jogos). Não dá para desfazer. Digite EXCLUIR para confirmar.")!=="EXCLUIR")return;
       try{
         await A.reauthenticateWithPopup(user,new A.GoogleAuthProvider());
-        for(const n of ["msgs","mensagens","state","resp","planos","jk","perfil","humor","isso","memorias","presenca","roupa","cartas"]){
+        for(const n of ["msgs","mensagens","state","resp","planos","jk","perfil","humor","isso","memorias","presenca","roupa","cartas","diaria"]){
           const q=await F.getDocs(F.collection(db,"casais",id,n));await Promise.all(q.docs.map(d=>F.deleteDoc(d.ref)));}
         entrou=false;await F.deleteDoc(casalRef);await F.deleteDoc(eu());await A.deleteUser(user);location.href=location.pathname;
       }catch(e){alert("Não foi possível excluir: "+(e.code||e.message));}
